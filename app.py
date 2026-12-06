@@ -177,6 +177,21 @@ with tabs[1]:
             {"ตำแหน่ง": label, **{d: counts[d] for d in "0123456789"}}
             for label, counts in zip(labels, pos)
         ]), use_container_width=True, hide_index=True)
+
+        st.markdown("**แยกเลขเด่นรายหลัก (Top 2 ต่อหลัก)**")
+        pos_top_rows = []
+        for label, counts in zip(labels, pos):
+            sorted_digits = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+            top1_d, top1_c = sorted_digits[0]
+            top2_d, top2_c = sorted_digits[1]
+            pos_top_rows.append({
+                "หลัก": label,
+                "เด่น 1": f"{top1_d} ({top1_c})",
+                "เด่น 2": f"{top2_d} ({top2_c})",
+                "ชุดเด่นหลัก": f"{top1_d} / {top2_d}",
+            })
+        st.dataframe(pd.DataFrame(pos_top_rows), use_container_width=True, hide_index=True)
+
         groups = [
             ("เลข 6 ตัว", rows_selected, "six"),
             ("3 ตัวบน", rows_selected, "top3"),
