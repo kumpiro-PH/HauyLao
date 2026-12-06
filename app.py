@@ -180,10 +180,14 @@ with tabs[1]:
 
         st.markdown("**แยกเลขเด่นรายหลัก (Top 2 ต่อหลัก)**")
         pos_top_rows = []
+        top1_digits = []
+        top2_digits = []
         for label, counts in zip(labels, pos):
             sorted_digits = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
             top1_d, top1_c = sorted_digits[0]
             top2_d, top2_c = sorted_digits[1]
+            top1_digits.append(top1_d)
+            top2_digits.append(top2_d)
             pos_top_rows.append({
                 "หลัก": label,
                 "เด่น 1": f"{top1_d} ({top1_c})",
@@ -191,6 +195,13 @@ with tabs[1]:
                 "ชุดเด่นหลัก": f"{top1_d} / {top2_d}",
             })
         st.dataframe(pd.DataFrame(pos_top_rows), use_container_width=True, hide_index=True)
+
+        top1_six = "".join(top1_digits)
+        top2_six = "".join(top2_digits)
+        s1, s2, s3 = st.columns(3)
+        s1.metric("ชุด 6 ตัว เด่น 1 (เรียงตามหลัก)", top1_six)
+        s2.metric("ชุด 6 ตัว เด่น 2 (เรียงตามหลัก)", top2_six)
+        s3.metric("เด่น 3 ตัวท้าย (ร้อย-สิบ-หน่วย)", f"{''.join(top1_digits[3:])} / {''.join(top2_digits[3:])}")
 
         groups = [
             ("เลข 6 ตัว", rows_selected, "six"),
